@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 
 
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
+import mx.taller.cuentas_api.exception.DatoInvalidoException;
 
 
 
@@ -54,6 +55,21 @@ public class CuentaTest {
 
 
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("0.00")));
+    }
+
+    @Test 
+    @DisplayName("Ciclo 2:Titular vacio o nullo para dato invalido")
+    //Verifica cunado el titular es vacío o nulo
+    public void titularVacioNull() {
+        assertThrows(
+                DatoInvalidoException.class,
+                () -> new Cuenta("1000000000", "  ")
+        );
+
+        assertThrows(
+                DatoInvalidoException.class,
+                () -> new Cuenta("1000000000", null)
+        );
     }
 
 }
