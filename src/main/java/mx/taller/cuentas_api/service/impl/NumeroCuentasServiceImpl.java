@@ -7,7 +7,7 @@ import mx.taller.cuentas_api.service.NumeroCuentaService;
 
 @Service 
 public class NumeroCuentasServiceImpl implements NumeroCuentaService{
-    private final AtomicLong contador = new AtomicLong(/* initialValue: */ 1_000_000_000l);
+    private final AtomicLong contador = new AtomicLong(1_000_000_000l);
 
     public String siguiente(){
         return Long.toString(contador.getAndIncrement());
