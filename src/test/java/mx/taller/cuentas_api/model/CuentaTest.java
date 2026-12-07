@@ -2,7 +2,6 @@ package mx.taller.cuentas_api.model;
 
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
@@ -16,6 +15,7 @@ import org.junit.jupiter.api.Test;
 
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
+import mx.taller.cuentas_api.exception.MontoInvalidoException;
 
 
 
@@ -26,7 +26,7 @@ public class CuentaTest {
 
     @BeforeEach
     public void preparar() {
-        cuenta = new Cuenta("1000000000", "Imelda");
+        cuenta = new Cuenta("1000000000", "Imelda",  new BigDecimal("100.00"));
     }
 
 
@@ -41,7 +41,7 @@ public class CuentaTest {
         org.junit.jupiter.api.Assertions.assertAll(
                 () -> assertEquals("1000000000", numero),
                 () -> assertEquals("Imelda", nombre),
-                () -> assertEquals(0, saldo.compareTo(BigDecimal.ZERO))
+            () -> assertEquals(0, saldo.compareTo(new BigDecimal("100.00")))
         );
     }
 
@@ -54,7 +54,7 @@ public class CuentaTest {
                 () -> cuenta.cargar(new BigDecimal("100.1")));
 
 
-        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("0.00")));
+        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("100.00")));
     }
 
     @Test 
@@ -63,13 +63,21 @@ public class CuentaTest {
     public void titularVacioNull() {
         assertThrows(
                 DatoInvalidoException.class,
-                () -> new Cuenta("1000000000", "  ")
+                () -> new Cuenta("1000000000", "  ", new BigDecimal("0.00"))
         );
 
         assertThrows(
                 DatoInvalidoException.class,
-                () -> new Cuenta("1000000000", null)
+                () -> new Cuenta("1000000000", null, new BigDecimal("0.00"))
         );
+    }
+
+
+    @Test
+    @DisplayName("Ciclo 3 (R1): el saldo inicial negativo es un monto inválido")
+    void saldoInicialNegativoEsInvalido() {
+        assertThrows(MontoInvalidoException.class,
+                () -> new Cuenta("1000000001", "Ana López", new BigDecimal("-0.01")));
     }
 
 }

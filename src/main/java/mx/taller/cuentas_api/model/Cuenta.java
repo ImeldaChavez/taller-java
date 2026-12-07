@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
+import mx.taller.cuentas_api.exception.MontoInvalidoException;
 
 
 @Getter
@@ -20,10 +21,13 @@ public class Cuenta {
 
 
     //Ciclo 1: crea una cuenta con número, titular y saldo inicial en cero
-    public Cuenta(String numero, String nombre) {
+    public Cuenta(String numero, String nombre, BigDecimal saldoInicial) {
         this.numero = numero;
         crearTitular(nombre);
-        this.saldo = BigDecimal.ZERO;
+        if (saldoInicial.compareTo(BigDecimal.ZERO) < 0) {
+            throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
+        }
+        this.saldo = saldoInicial;
     }
 
 
