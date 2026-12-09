@@ -115,4 +115,12 @@ public class CuentaTest {
         assertSaldo("70.00");
     }
 
+    @Test
+    @DisplayName("Ciclo 7 (R2): cargar cero o un monto negativo es inválido")
+    void cargarMontoNoPositivoEsInvalido() {
+        assertAll(
+                () -> assertThrows(MontoInvalidoException.class, () -> cuenta.cargar(BigDecimal.ZERO)),
+                () -> assertThrows(MontoInvalidoException.class, () -> cuenta.cargar(new BigDecimal("-5"))));
+        assertSaldo("100.00");
+    }
 }
