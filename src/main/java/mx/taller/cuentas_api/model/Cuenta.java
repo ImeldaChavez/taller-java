@@ -4,6 +4,7 @@ package mx.taller.cuentas_api.model;
 import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.Setter;
+import mx.taller.cuentas_api.enums.EstatusCuenta;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
@@ -19,6 +20,7 @@ public class Cuenta {
     private String numero;
     private String nombre;
     private BigDecimal saldo;
+    private EstatusCuenta estatus;
 
 
     //Ciclo 1: crea una cuenta con número, titular y saldo inicial en cero
@@ -29,6 +31,7 @@ public class Cuenta {
             throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
         }
         this.saldo = saldoInicial;
+        this.estatus = EstatusCuenta.ACTIVA;
     }
 
 
