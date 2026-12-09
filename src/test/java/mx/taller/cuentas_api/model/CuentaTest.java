@@ -105,4 +105,14 @@ public class CuentaTest {
         assertSaldo("100.00");
     }
 
+
+    @Test
+    @DisplayName("Ciclo 6: cargar resta el monto del saldo")
+    void cargarRestaDelSaldo() {
+        cuenta.cargar(new BigDecimal("30.00"));
+        System.out.println("Saldo después de cargar: " + cuenta.getSaldo());
+
+        assertSaldo("70.00");
+    }
+
 }

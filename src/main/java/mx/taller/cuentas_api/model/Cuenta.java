@@ -38,6 +38,8 @@ public class Cuenta {
             throw new SaldoInsuficienteException("El saldo es insuficiente");
         }
         saldo = saldo.subtract(monto);
+
+        System.out.println(saldo);
     }
 
     //Ciclo 2: Crear titular si es null o vacío 
