@@ -72,4 +72,8 @@ public class Cuenta {
     public void bloquear() {
         estatus = EstatusCuenta.BLOQUEADA;
     }
+
+        public void desbloquear() {
+        estatus = EstatusCuenta.ACTIVA;
+    }
 }
