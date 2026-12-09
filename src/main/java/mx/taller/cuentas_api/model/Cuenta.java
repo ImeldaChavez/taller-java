@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.Setter;
 import mx.taller.cuentas_api.enums.EstatusCuenta;
+import mx.taller.cuentas_api.exception.CuentaBloqueadaException;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
@@ -65,7 +66,7 @@ public class Cuenta {
     //Validar cuanta activa
     private void validarActiva() {
         if (estatus != EstatusCuenta.ACTIVA) {
-            throw new DatoInvalidoException("La cuenta no está activa");
+            throw new CuentaBloqueadaException("La cuenta no está activa");
         }
     }
 
