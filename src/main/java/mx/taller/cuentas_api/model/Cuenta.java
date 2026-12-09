@@ -7,6 +7,7 @@ import lombok.Setter;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
+import mx.taller.cuentas_api.util.MontoUtil;
 
 
 @Getter
@@ -45,6 +46,21 @@ public class Cuenta {
             throw new DatoInvalidoException("El titular no puede ser vacío o nulo");
         }
         this.nombre = nombre;
+    }
+
+
+    //Abonar cuenta
+    public void abonar(BigDecimal monto) {
+        MontoUtil.validarPositivo(monto);
+        validarActiva();
+        saldo = saldo.add(monto);
+    }
+
+    //Validar cuanta activa
+    private void validarActiva() {
+        if (saldo == null) {
+            throw new DatoInvalidoException("La cuenta no está activa");
+        }
     }
 
 }

@@ -29,6 +29,11 @@ public class CuentaTest {
         cuenta = new Cuenta("1000000000", "Imelda",  new BigDecimal("100.00"));
     }
 
+    //Verifica que el saldo de la cuenta sea el esperado
+    private void assertSaldo(String esperado) {
+        assertEquals(0, new BigDecimal(esperado).compareTo(cuenta.getSaldo()),
+                "Saldo esperado " + esperado + " y llegó " + cuenta.getSaldo());
+    }
 
     @Test
     @DisplayName("Ciclo 1: guarda el número de cuenta, titular y saldo inicial y su ID es null")
@@ -77,7 +82,16 @@ public class CuentaTest {
     @DisplayName("Ciclo 3 (R1): el saldo inicial negativo es un monto inválido")
     void saldoInicialNegativoEsInvalido() {
         assertThrows(MontoInvalidoException.class,
-                () -> new Cuenta("1000000001", "Ana López", new BigDecimal("-0.01")));
+                () -> new Cuenta("1000000001", "Imelda", new BigDecimal("-0.01")));
+    }
+
+
+    @Test
+    @DisplayName("Ciclo 4: abonar suma el monto al saldo")
+    void abonarSumaAlSaldo() {
+        cuenta.abonar(new BigDecimal("50.00"));
+
+        assertSaldo("150.00");
     }
 
 }
