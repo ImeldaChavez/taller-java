@@ -1,6 +1,7 @@
 package mx.taller.cuentas_api.model;
 
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -92,6 +93,16 @@ public class CuentaTest {
         cuenta.abonar(new BigDecimal("50.00"));
 
         assertSaldo("150.00");
+    }
+
+
+    @Test
+    @DisplayName("Ciclo 5 (R2): abonar cero o un monto negativo es inválido")
+    void abonarMontoNoPositivoEsInvalido() {
+        assertAll(
+                () -> assertThrows(MontoInvalidoException.class, () -> cuenta.abonar(BigDecimal.ZERO)),
+                () -> assertThrows(MontoInvalidoException.class, () -> cuenta.abonar(new BigDecimal("-5"))));
+        assertSaldo("100.00");
     }
 
 }
