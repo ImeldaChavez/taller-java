@@ -64,9 +64,12 @@ public class Cuenta {
 
     //Validar cuanta activa
     private void validarActiva() {
-        if (saldo == null) {
+        if (estatus != EstatusCuenta.ACTIVA) {
             throw new DatoInvalidoException("La cuenta no está activa");
         }
     }
 
+    public void bloquear() {
+        estatus = EstatusCuenta.BLOQUEADA;
+    }
 }
