@@ -160,4 +160,13 @@ public class CuentaTest {
         assertSaldo("100.00");
     }
 
+    @Test
+    @DisplayName("Ciclo 13 (R4): una cuenta bloqueada no acepta cargos")
+    void cuentaBloqueadaNoAceptaCargos() {
+        cuenta.bloquear();
+
+        assertThrows(CuentaBloqueadaException.class, () -> cuenta.cargar(new BigDecimal("10.00")));
+        assertSaldo("100.00");
+    }
+
 }

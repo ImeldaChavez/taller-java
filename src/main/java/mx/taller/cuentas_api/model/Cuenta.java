@@ -39,6 +39,7 @@ public class Cuenta {
     //Ciclo 8 R3: saldo insuficiente
     public void cargar(BigDecimal monto) {
         MontoUtil.validarPositivo(monto);
+        validarActiva();
         if (saldo.compareTo(monto) < 0) {
             throw new SaldoInsuficienteException("El saldo es insuficiente");
         }
