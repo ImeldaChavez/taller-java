@@ -41,7 +41,7 @@ public class Cuenta {
         MontoUtil.validarPositivo(monto);
         validarActiva();
         if (saldo.compareTo(monto) < 0) {
-            throw new SaldoInsuficienteException("El saldo es insuficiente");
+            throw new SaldoInsuficienteException("Saldo insuficiente para cargar " + monto);
         }
         saldo = saldo.subtract(monto);
 
@@ -82,5 +82,16 @@ public class Cuenta {
 
      public void setId(Long id) {
         this.id = id;
+    }
+
+     private static void validarTitular(String nombre) {
+        if (nombre == null || nombre.isBlank()) {
+            throw new DatoInvalidoException("El nombre es obligatorio");
+        }
+    }
+
+    public void actualizarTitular(String nombre) {
+        validarTitular(nombre);
+        this.nombre = nombre;
     }
 }

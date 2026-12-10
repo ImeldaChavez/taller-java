@@ -10,7 +10,7 @@ public class NumeroCuentasServiceImpl implements NumeroCuentaService{
     private final AtomicLong contador = new AtomicLong(1_000_000_000l);
 
     public String siguiente(){
-        return Long.toString(contador.getAndIncrement());
+        return String.valueOf(contador.getAndIncrement());
     }
     
 }
