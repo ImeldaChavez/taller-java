@@ -2,7 +2,9 @@ package mx.taller.cuentas_api.model;
 
 
 import java.math.BigDecimal;
+import jakarta.persistence.Column;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import mx.taller.cuentas_api.enums.EstatusCuenta;
 import mx.taller.cuentas_api.exception.CuentaBloqueadaException;
@@ -11,16 +13,36 @@ import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
 import mx.taller.cuentas_api.util.MontoUtil;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
+@NoArgsConstructor(access = lombok.AccessLevel.PROTECTED)
 @Getter
+@Entity
+@Table(name = "cuenta")
 public class Cuenta {
     @Setter
 
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name= "numero",unique= true)
     private String numero;
+
+    @Column(name= "titular", length = 100)
     private String nombre;
+
+    @Column(name= "saldo", precision = 15, scale = 2)
     private BigDecimal saldo;
+
+    @Column(name= "estatus")
+    @Enumerated(EnumType.STRING)
     private EstatusCuenta estatus;
 
 
