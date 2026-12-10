@@ -6,8 +6,10 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.math.BigDecimal;
+import java.util.Optional;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -62,4 +64,16 @@ class CuentaServiceImplTest {
             verify(cuentaRepository).save(any(Cuenta.class));
     }
 
+    @Test
+    @DisplayName("P2: consultar debe devolver la cuenta encontrada por id")
+    void consultarDevuelveCuentaExistente() {
+        Cuenta cuenta = new Cuenta("1000000000", "Ana López", new BigDecimal("100.00"));
+        cuenta.setId(1L);
+
+        when(cuentaRepository.findById(1L)).thenReturn(Optional.of(cuenta));
+
+        Cuenta resultado = cuentaService.consultar(1L);
+
+        assertSame(cuenta, resultado);
+    }
 }
