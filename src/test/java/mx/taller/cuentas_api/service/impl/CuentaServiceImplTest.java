@@ -7,6 +7,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 import java.util.Optional;
@@ -18,6 +19,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
 import mx.taller.cuentas_api.service.NumeroCuentaService;
@@ -75,5 +77,12 @@ class CuentaServiceImplTest {
         Cuenta resultado = cuentaService.consultar(1L);
 
         assertSame(cuenta, resultado);
+    }
+
+    @Test 
+    @DisplayName ("P3: Consultar con findByID vacio lanza exception")
+    void consultarConFindByIddVacio(){
+        when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
+        assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.consultar(99L));
     }
 }

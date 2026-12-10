@@ -10,6 +10,7 @@ import mx.taller.cuentas_api.repository.CuentaRepository;
 import mx.taller.cuentas_api.service.CuentaService;
 import mx.taller.cuentas_api.service.NumeroCuentaService;
 
+import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 /**
  * Material base del módulo 6: esqueleto. Cada método se construye con una
  * prueba primero; las dependencias y el constructor llegan con la primera.
@@ -34,12 +35,12 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public Cuenta consultar(Long id) {
-        return cuentaRepository.findById(id).orElse(null);
+        return cuentaRepository.findById(id).orElseThrow(() -> new CuentaNoEncontradaException(id));
     }
 
     @Override
     public List<Cuenta> listar() {
-        throw new UnsupportedOperationException("Pendiente: listar");
+        return cuentaRepository.findAll();
     }
 
     @Override
