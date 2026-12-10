@@ -2,6 +2,8 @@ package mx.taller.cuentas_api.util;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 import java.math.BigDecimal;
 
@@ -28,8 +30,10 @@ class MontoUtilTest {
     }
 
     @Test
-    @DisplayName("Refactor: un monto inválido también es un dato inválido (jerarquía)")
-    void montoInvalidoEsUnDatoInvalido() {
-        assertThrows(DatoInvalidoException.class, () -> MontoUtil.validarPositivo(BigDecimal.ZERO));
+    @DisplayName("Refactor: un monto inválido también es un dato inválido")
+   void montoInvalidoExceptionEsDatoInvalidoException() {
+        MontoInvalidoException ex = assertThrows(MontoInvalidoException.class, () -> MontoUtil.validarPositivo(BigDecimal.ZERO));
+        assertTrue(ex instanceof DatoInvalidoException);
+        assertInstanceOf(DatoInvalidoException.class, ex);
     }
 }
