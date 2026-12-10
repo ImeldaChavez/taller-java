@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 import java.util.Optional;
+import java.util.List;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -84,5 +85,20 @@ class CuentaServiceImplTest {
     void consultarConFindByIddVacio(){
         when(cuentaRepository.findById(99L)).thenReturn(Optional.empty());
         assertThrows(CuentaNoEncontradaException.class, () -> cuentaService.consultar(99L));
+    }
+
+
+    @Test 
+    @DisplayName ("P4: Lista de dos cuentas")
+    void listarDevuelveListasDeCuentas(){
+        Cuenta c1 = new Cuenta("1000000000", "Ana Lopez", new BigDecimal("100.00"));
+        c1.setId(1L);
+        Cuenta c2 = new Cuenta("1000000001", "Pedro Gomez", new BigDecimal("200.00"));
+        c2.setId(2L);
+        when(cuentaRepository.findAll()).thenReturn(List.of(c1, c2));
+
+        List<Cuenta> resultado = cuentaService.listar();
+
+        assertEquals(2, resultado.size());
     }
 }
