@@ -380,6 +380,107 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Beneficiarios",
+      "item": [
+        {
+          "name": "15 Listar beneficiarios - 200",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/beneficiarios",
+            "description": "Espera: 200 y una lista JSON. Ejecutar esta carpeta en orden."
+          },
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Estado 200', () => pm.response.to.have.status(200));", "pm.test('Lista JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"]}}],
+          "response": []
+        },
+        {
+          "name": "16 Crear beneficiario - 201",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/beneficiarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"Mama\",\n  \"numeroCuentaDestino\": \"0123456789\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "description": "Espera: 201, activo true y Location /beneficiarios/{id}. Guarda el id para las siguientes peticiones."
+          },
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Estado 201', () => pm.response.to.have.status(201));", "if (pm.response.code === 201) {", "  const beneficiario = pm.response.json();", "  pm.collectionVariables.set('beneficiarioId', beneficiario.id);", "  pm.test('Nace activo', () => pm.expect(beneficiario.activo).to.eql(true));", "  pm.test('Location', () => pm.expect(pm.response.headers.get('Location')).to.match(new RegExp('/beneficiarios/' + beneficiario.id + '$')));", "}"]}}],
+          "response": []
+        },
+        {
+          "name": "17 Consultar beneficiario - 200",
+          "request": {"method": "GET", "url": "{{baseUrl}}/beneficiarios/{{beneficiarioId}}"},
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Estado 200', () => pm.response.to.have.status(200));"]}}],
+          "response": []
+        },
+        {
+          "name": "18 Crear con cuenta destino invalida - 400",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/beneficiarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"Papa\",\n  \"numeroCuentaDestino\": \"12345\"\n}",
+              "options": {"raw": {"language": "json"}}
+            },
+            "description": "Espera: 400; la cuenta destino no tiene exactamente 10 digitos. No crea el beneficiario."
+          },
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Estado 400', () => pm.response.to.have.status(400));"]}}],
+          "response": []
+        },
+        {
+          "name": "19 Actualizar beneficiario - 200",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/beneficiarios/{{beneficiarioId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"Papa\",\n  \"numeroCuentaDestino\": \"9876543210\",\n  \"activo\": false\n}",
+              "options": {"raw": {"language": "json"}}
+            }
+          },
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Estado 200', () => pm.response.to.have.status(200));", "pm.test('Actualizado', () => { const datos = pm.response.json(); pm.expect(datos.alias).to.eql('Papa'); pm.expect(datos.numeroCuentaDestino).to.eql('9876543210'); pm.expect(datos.activo).to.eql(false); });"]}}],
+          "response": []
+        },
+        {
+          "name": "20 Eliminar beneficiario - 204",
+          "request": {"method": "DELETE", "url": "{{baseUrl}}/beneficiarios/{{beneficiarioId}}"},
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Estado 204', () => pm.response.to.have.status(204));", "pm.test('Sin cuerpo', () => pm.expect(pm.response.text()).to.eql(''));"]}}],
+          "response": []
+        },
+        {
+          "name": "21 Consultar beneficiario eliminado - 404",
+          "request": {"method": "GET", "url": "{{baseUrl}}/beneficiarios/{{beneficiarioId}}"},
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Estado 404', () => pm.response.to.have.status(404));"]}}],
+          "response": []
+        },
+        {
+          "name": "22 Actualizar beneficiario eliminado - 404",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{baseUrl}}/beneficiarios/{{beneficiarioId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"Mama\",\n  \"numeroCuentaDestino\": \"0123456789\",\n  \"activo\": true\n}",
+              "options": {"raw": {"language": "json"}}
+            }
+          },
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Estado 404', () => pm.response.to.have.status(404));"]}}],
+          "response": []
+        },
+        {
+          "name": "23 Eliminar beneficiario eliminado - 404",
+          "request": {"method": "DELETE", "url": "{{baseUrl}}/beneficiarios/{{beneficiarioId}}"},
+          "event": [{"listen": "test", "script": {"type": "text/javascript", "exec": ["pm.test('Estado 404', () => pm.response.to.have.status(404));"]}}],
+          "response": []
+        }
+      ]
     }
   ],
   "auth": {
